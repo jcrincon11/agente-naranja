@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naranja</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%235fae57' d='M8 0h4v2H9v1H8z'/%3E%3Cpath fill='%23ef7d32' d='M4 3h8l2 2v6l-2 2H4l-2-2V5z'/%3E%3Cpath fill='%232a1408' d='M5 7h1v2H5zM10 7h1v2h-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-status="idle">
+<main>
+  <section class="stage" aria-label="Lo que ve el agente">
+    <header>
+      <p id="url" title="">Navegador cerrado</p>
+      <button id="open" class="quiet">Abrir Chrome</button>
+    </header>
+    <div class="view">
+      <img id="frame" alt="Vista en vivo del navegador del agente" hidden>
+      <div id="empty">
+        <p>Aquí verás en vivo lo que hace Naranja.</p>
+        <p>Abre Chrome, inicia sesión en tus plataformas y pídele la tarea en el chat. Tus sesiones quedan guardadas para la próxima vez.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chat" aria-label="Chat con el agente">
+    <header>
+      <svg class="pet" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <g class="body">
+          <path fill="#5fae57" d="M8 0h3v1h1v1H9v1H8z"/>
+          <path fill="#ef7d32" d="M4 3h8v1h1v1h1v6h-1v1h-1v1H4v-1H3v-1H2V5h1V4h1z"/>
+          <path fill="#ffa564" d="M4 4h3v1H4v2H3V5h1z"/>
+          <path fill="#d8641d" d="M12 11h1v-1h1v1h-1v1h-1v1H4v-1h8z"/>
+          <g class="eyes" fill="#2a1408"><path d="M5 7h1v2H5zM10 7h1v2h-1z"/></g>
+          <path class="mouth" fill="#2a1408" d="M7 10h2v1H7z"/>
+        </g>
+        <path class="leg a" fill="#d8641d" d="M5 13h2v2H5z"/>
+        <path class="leg b" fill="#d8641d" d="M9 13h2v2H9z"/>
+      </svg>
+      <div>
+        <h1>Naranja</h1>
+        <p id="status" role="status">Listo para trabajar</p>
+      </div>
+      <button id="reset" class="quiet">Nuevo chat</button>
+    </header>
+
+    <div id="log" tabindex="0" aria-label="Conversación"></div>
+
+    <div id="approval" role="alertdialog" aria-labelledby="approval-title" hidden>
+      <h2 id="approval-title">Necesito tu visto bueno</h2>
+      <p id="reason"></p>
+      <p id="where"></p>
+      <div><button id="yes" class="primary">Aprobar</button><button id="no">Rechazar</button></div>
+    </div>
+
+    <form id="form">
+      <label for="input" class="sr">Mensaje para Naranja</label>
+      <textarea id="input" rows="2" maxlength="20000" placeholder="¿Qué te quito de encima hoy?"></textarea>
+      <div>
+        <span id="cost" title="Costo aproximado de este chat">US$0.00</span>
+        <button id="stop" type="button" hidden>Detener</button>
+        <button id="send" class="primary">Enviar</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
